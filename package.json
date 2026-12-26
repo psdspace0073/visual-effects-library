@@ -1,0 +1,21 @@
+{
+  "name": "visual-effects-library",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An interactive bookshop of computer-graphics techniques, each with a draggable before/after plate.",
+  "scripts": {
+    "dev": "node tools/build.mjs --serve",
+    "build": "node tools/build.mjs",
+    "plates": "node tools/render-plates.mjs",
+    "test": "node tools/check.mjs",
+    "test:browser": "node tools/browser-test.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/alegreya": "^6.0.0",
+    "@fontsource/alegreya-sans": "^6.0.0",
+    "@fontsource/goudy-bookletter-1911": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.3.0"
+  }
+}

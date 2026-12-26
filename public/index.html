@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Visual Effects Library</title>
+<meta name="claude:search" content="An interactive bookshop of 132 visual techniques from computer graphics, photography, animation, architecture and scientific visualization. Every book has a draggable before and after comparison drawn by code, a plain explanation of how the technique works, when to use it, and a ready-to-use prompt. Browse sixteen shelves or search by name, theme and level.">
+<meta name="description" content="A bookshop of visual techniques, each with a before and after you can drag.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%236e2b26' d='M5 4h10v24H5z'/%3E%3Cpath fill='%232f4b46' d='M16 7h6v21h-6z'/%3E%3Cpath fill='%239b6a24' d='M23 5h5v23h-5z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#geometry">Skip to the first shelf</a>
+<header class="bar">
+  <div class="bar-in">
+    <h1><a href="#top">The Visual Effects Library</a></h1>
+    <form id="find" role="search" autocomplete="off">
+      <label class="field grow"><span class="vh">Search techniques, themes and descriptions</span><input type="search" name="q" placeholder="Search for glass, fog, wood grain" enterkeyhint="search"></label>
+      <label class="field"><span class="vh">Shelf</span><select name="shelfFilter"><option value="">All shelves</option></select></label>
+      <label class="field"><span class="vh">Level</span><select name="level"><option value="">Any level</option></select></label>
+    </form>
+    <p id="stats"></p>
+  </div>
+</header>
+<div id="top"></div>
+<section id="front" class="front">
+  <div class="front-in">
+    <div class="welcome">
+      <p class="lead">Every book here opens on the same picture twice.</p>
+      <p>On the left it lacks one technique. On the right it has it. Drag the divider and watch what changes, then open the book to see how it works and how to ask for it.</p>
+      <h2 class="themes-title">Browse by theme</h2>
+      <ul id="themes" class="themes"></ul>
+    </div>
+    <div id="window" class="window"></div>
+  </div>
+  <nav class="case" aria-label="Shelves">
+    <ul id="spines" class="spines"></ul>
+    <div class="board"></div>
+  </nav>
+</section>
+<main>
+  <section id="results" class="results" hidden aria-labelledby="count">
+    <div class="results-head"><h2 id="count" tabindex="-1" role="status"></h2><button type="button" id="clear" class="plain">Back to all shelves</button></div>
+    <p id="none" hidden>Nothing on the shelves matches. Try a broader word such as light, metal or water, or set the shelf and level filters back to all.</p>
+    <ul id="found" class="found"></ul>
+  </section>
+  <div id="shelves"></div>
+</main>
+<footer class="foot">
+  <div>
+    <h2>About the plates</h2>
+    <p>All pictures are drawn by code written for this library. There are no stock photos or generated images. A book marked <b>Working algorithm</b> computes the technique itself. One marked <b>Illustration</b> shows the idea with a staged drawing, and its caption says what was simplified.</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
